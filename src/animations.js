@@ -10,3 +10,8 @@ export const heartPop = keyframes`
   40% { transform: scale(1.3); }
   100% { transform: scale(1); }
 `
+
+export const fadeUp = keyframes`
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+`

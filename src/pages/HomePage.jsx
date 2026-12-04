@@ -11,11 +11,11 @@ import EditIcon from '@mui/icons-material/Edit'
 import PostCard from '../components/PostCard.jsx'
 import PostListItem from '../components/PostListItem.jsx'
 import Reveal from '../components/Reveal.jsx'
+import CategoryShowcase from '../components/CategoryShowcase.jsx'
 import Photo from '../components/Photo.jsx'
 import SectionHeader from '../components/SectionHeader.jsx'
-import TagChips from '../components/TagChips.jsx'
 import useCommunity from '../hooks/useCommunity.js'
-import { CAMPING_STYLES, CATEGORIES, POPULAR_TAGS } from '../data/categories.js'
+import { CAMPING_STYLES } from '../data/categories.js'
 import { authorUrl, PHOTOS } from '../data/photos.js'
 
 const sectionSpacing = { mt: { xs: 8, md: 12 } }
@@ -26,7 +26,6 @@ function HomePage() {
   const { posts } = useCommunity()
   const reviews = posts.filter((post) => post.category === 'review').slice(0, 3)
   const questions = posts.filter((post) => post.category === 'qna').slice(0, 4)
-  const counts = Object.fromEntries(CATEGORIES.map((category) => [category.slug, posts.filter((post) => post.category === category.slug).length]))
 
   return (
     <>
@@ -118,53 +117,14 @@ function HomePage() {
           </Box>
         </Box>
 
-        {/* 카테고리 바로가기 */}
-        <Box component="section" aria-labelledby="categories-title" sx={sectionSpacing}>
-          <SectionHeader id="categories-title" eyebrow="Categories" title="무슨 이야기를 찾으세요?" to="/posts" />
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)', md: 'repeat(6, 1fr)' }, gap: 2 }}>
-            {CATEGORIES.map((category, index) => {
-              const Icon = category.icon
-              return (
-                <Reveal key={category.slug} delay={index * 0.05}>
-                  <Card
-                    component={RouterLink}
-                    to={`/posts?category=${category.slug}`}
-                    sx={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 1.5,
-                      p: 2.5,
-                      height: '100%',
-                      textDecoration: 'none',
-                      color: 'text.primary',
-                      transition: 'border-color 0.2s, background-color 0.2s',
-                      '&:hover': { borderColor: 'primary.main', bgcolor: 'primary.light' },
-                    }}
-                  >
-                    <Box sx={{ width: 44, height: 44, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: 'sand.main', color: 'primary.main' }}>
-                      <Icon />
-                    </Box>
-                    <div>
-                      <Typography sx={{ fontWeight: 700 }}>{category.label}</Typography>
-                      <Typography variant="caption" color="text.secondary">
-                        {category.desc} · {counts[category.slug]}
-                      </Typography>
-                    </div>
-                  </Card>
-                </Reveal>
-              )
-            })}
-          </Box>
-        </Box>
+      </Container>
 
-        {/* 인기 태그 */}
-        <Box component="section" aria-labelledby="tags-title" sx={{ mt: { xs: 6, md: 8 } }}>
-          <Typography id="tags-title" variant="overline" color="text.secondary" component="h2" sx={{ mb: 1.5 }}>
-            지금 많이 보는 태그
-          </Typography>
-          <TagChips tags={POPULAR_TAGS} size="medium" />
-        </Box>
+      {/* 카테고리: 원형 탭 + 최신 글 카드 */}
+      <Box sx={sectionSpacing}>
+        <CategoryShowcase />
+      </Box>
 
+      <Container maxWidth="lg">
         {/* 최신 후기 */}
         <Box component="section" aria-labelledby="reviews-title" sx={sectionSpacing}>
           <SectionHeader id="reviews-title" eyebrow="Latest reviews" title="최신 캠핑장 후기" to="/posts?category=review" />
@@ -179,7 +139,7 @@ function HomePage() {
 
         {/* 최신 질문 */}
         <Box component="section" aria-labelledby="questions-title" sx={sectionSpacing}>
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 2fr' }, gap: { xs: 3, md: 6 } }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) minmax(0, 2fr)' }, gap: { xs: 3, md: 6 } }}>
             <Box>
               <Typography variant="overline" color="primary" component="p">
                 Q&A

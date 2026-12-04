@@ -6,14 +6,15 @@ import TipsAndUpdatesOutlinedIcon from '@mui/icons-material/TipsAndUpdatesOutlin
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined'
 import { PHOTOS } from './photos.js'
 
+// en: 홈 카테고리 원형 탭의 영문 라벨
 // layout: 사진이 중요한 카테고리는 카드 그리드(grid), 글이 중심인 카테고리는 리스트(list)
 export const CATEGORIES = [
-  { slug: 'review', label: '캠핑장 후기', short: '후기', desc: '다녀온 캠핑장 이야기', icon: ForestIcon, layout: 'grid' },
-  { slug: 'gear', label: '장비 이야기', short: '장비', desc: '텐트부터 화기까지', icon: BackpackIcon, layout: 'grid' },
-  { slug: 'recipe', label: '캠핑 요리', short: '요리', desc: '오늘의 캠핑 메뉴', icon: OutdoorGrillIcon, layout: 'grid' },
-  { slug: 'qna', label: '질문 있어요', short: '질문', desc: '초보도 편하게 물어봐요', icon: HelpOutlineOutlinedIcon, layout: 'list' },
-  { slug: 'tip', label: '꿀팁', short: '꿀팁', desc: '정리법과 안전 수칙', icon: TipsAndUpdatesOutlinedIcon, layout: 'list' },
-  { slug: 'free', label: '자유', short: '자유', desc: '잡담과 캠핑 인증샷', icon: ForumOutlinedIcon, layout: 'list' },
+  { slug: 'review', en: 'Review', label: '캠핑장 후기', short: '후기', desc: '다녀온 캠핑장 이야기', icon: ForestIcon, layout: 'grid' },
+  { slug: 'gear', en: 'Gear', label: '장비 이야기', short: '장비', desc: '텐트부터 화기까지', icon: BackpackIcon, layout: 'grid' },
+  { slug: 'recipe', en: 'Recipe', label: '캠핑 요리', short: '요리', desc: '오늘의 캠핑 메뉴', icon: OutdoorGrillIcon, layout: 'grid' },
+  { slug: 'qna', en: 'Q&A', label: '질문 있어요', short: '질문', desc: '초보도 편하게 물어봐요', icon: HelpOutlineOutlinedIcon, layout: 'list' },
+  { slug: 'tip', en: 'Tips', label: '꿀팁', short: '꿀팁', desc: '정리법과 안전 수칙', icon: TipsAndUpdatesOutlinedIcon, layout: 'list' },
+  { slug: 'free', en: 'Free talk', label: '자유', short: '자유', desc: '잡담과 캠핑 인증샷', icon: ForumOutlinedIcon, layout: 'list' },
 ]
 
 export const getCategory = (slug) => CATEGORIES.find((category) => category.slug === slug)
