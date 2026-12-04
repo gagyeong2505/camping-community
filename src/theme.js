@@ -7,7 +7,7 @@ const theme = createTheme({
   colorSchemes: {
     light: {
       palette: {
-        primary: { main: '#3E7A57', light: '#E3EFE7', contrastText: '#FFFFFF' },
+        primary: { main: '#3E7A57', light: '#EEF5F0', contrastText: '#FFFFFF' },
         secondary: { main: '#C2541A', light: '#E2631F', contrastText: '#FFFFFF' },
         error: { main: '#C93A3A' },
         background: { default: '#FBF8F4', paper: '#FFFFFF' },
@@ -17,6 +17,7 @@ const theme = createTheme({
         hero: {
           overlay: 'linear-gradient(180deg, rgba(20, 28, 20, 0.15) 0%, rgba(20, 28, 20, 0.65) 100%)',
           text: '#FBF8F4',
+          hover: 'rgba(251, 248, 244, 0.12)',
         },
       },
     },
@@ -32,6 +33,7 @@ const theme = createTheme({
         hero: {
           overlay: 'linear-gradient(180deg, rgba(10, 12, 9, 0.35) 0%, rgba(10, 12, 9, 0.8) 100%)',
           text: '#F1EDE4',
+          hover: 'rgba(241, 237, 228, 0.12)',
         },
       },
     },

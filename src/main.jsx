@@ -8,6 +8,8 @@ import '@fontsource/nanum-myeongjo/korean-400.css'
 import '@fontsource/nanum-myeongjo/korean-700.css'
 import './index.css'
 import App from './App.jsx'
+import CommunityProvider from './components/CommunityProvider.jsx'
+import MockAuthProvider from './components/MockAuthProvider.jsx'
 import theme from './theme.js'
 
 createRoot(document.getElementById('root')).render(
@@ -15,7 +17,11 @@ createRoot(document.getElementById('root')).render(
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <HashRouter>
-        <App />
+        <MockAuthProvider>
+          <CommunityProvider>
+            <App />
+          </CommunityProvider>
+        </MockAuthProvider>
       </HashRouter>
     </ThemeProvider>
   </StrictMode>,
