@@ -4,6 +4,7 @@ import OutdoorGrillIcon from '@mui/icons-material/OutdoorGrill'
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined'
 import TipsAndUpdatesOutlinedIcon from '@mui/icons-material/TipsAndUpdatesOutlined'
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined'
+import { PHOTOS } from './photos.js'
 
 // layout: 사진이 중요한 카테고리는 카드 그리드(grid), 글이 중심인 카테고리는 리스트(list)
 export const CATEGORIES = [
@@ -33,18 +34,18 @@ export const CAMPING_STYLES = [
     tag: '오토캠핑',
     title: '오토캠핑',
     desc: '차에 짐을 싣고 넉넉하게',
-    scene: { scene: 'lake', time: 'day', subject: 'tent', seed: 11 },
+    image: { photo: PHOTOS.lakeTent, fallback: { scene: 'lake', time: 'day', subject: 'tent', seed: 11 } },
   },
   {
     tag: '백패킹',
     title: '백패킹',
     desc: '가방 하나로 능선 위까지',
-    scene: { scene: 'mountain', time: 'dawn', subject: 'pack', seed: 23 },
+    image: { photo: PHOTOS.sunriseHiker, fallback: { scene: 'mountain', time: 'dawn', subject: 'pack', seed: 23 } },
   },
   {
     tag: '차박',
     title: '차박',
     desc: '트렁크를 열면 바로 바다',
-    scene: { scene: 'sea', time: 'dusk', subject: 'van', seed: 37 },
+    image: { photo: PHOTOS.coastCar, fallback: { scene: 'sea', time: 'dusk', subject: 'van', seed: 37 } },
   },
 ]

@@ -6,7 +6,7 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import ChatBubbleOutlineOutlinedIcon from '@mui/icons-material/ChatBubbleOutlineOutlined'
 import AuthorChip from './AuthorChip.jsx'
-import SceneArt from './SceneArt.jsx'
+import Photo from './Photo.jsx'
 import { getCategory } from '../data/categories.js'
 import { excerpt, formatCount, formatRelative } from '../utils/format.js'
 
@@ -61,7 +61,7 @@ function PostListItem({ post, showCategory = false, dense = false }) {
 
       {cover && !dense && (
         <Box sx={{ width: { xs: 72, sm: 96 }, aspectRatio: '1', borderRadius: 3, overflow: 'hidden', flexShrink: 0 }}>
-          <SceneArt {...cover} label={`${post.title} 사진`} />
+          <Photo image={cover} sizes="96px" />
         </Box>
       )}
       <Stack

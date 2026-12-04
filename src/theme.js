@@ -15,7 +15,10 @@ const theme = createTheme({
         divider: '#E4DDD1',
         sand: { main: '#EFE6D8', contrastText: '#2E2B22' },
         hero: {
-          overlay: 'linear-gradient(180deg, rgba(20, 28, 20, 0.15) 0%, rgba(20, 28, 20, 0.65) 100%)',
+          // 사진 위 글씨가 읽히도록 왼쪽과 아래를 어둡게 한다.
+          overlay:
+            'linear-gradient(90deg, rgba(16, 20, 14, 0.78) 0%, rgba(16, 20, 14, 0.35) 55%, rgba(16, 20, 14, 0.1) 100%), linear-gradient(180deg, rgba(16, 20, 14, 0) 45%, rgba(16, 20, 14, 0.55) 100%)',
+          cardOverlay: 'linear-gradient(180deg, rgba(16, 20, 14, 0) 40%, rgba(16, 20, 14, 0.75) 100%)',
           text: '#FBF8F4',
           hover: 'rgba(251, 248, 244, 0.12)',
         },
@@ -31,7 +34,9 @@ const theme = createTheme({
         divider: '#3A3D35',
         sand: { main: '#3A352C', contrastText: '#F1EDE4' },
         hero: {
-          overlay: 'linear-gradient(180deg, rgba(10, 12, 9, 0.35) 0%, rgba(10, 12, 9, 0.8) 100%)',
+          overlay:
+            'linear-gradient(90deg, rgba(10, 12, 9, 0.85) 0%, rgba(10, 12, 9, 0.45) 55%, rgba(10, 12, 9, 0.2) 100%), linear-gradient(180deg, rgba(10, 12, 9, 0) 45%, rgba(10, 12, 9, 0.65) 100%)',
+          cardOverlay: 'linear-gradient(180deg, rgba(10, 12, 9, 0.1) 30%, rgba(10, 12, 9, 0.8) 100%)',
           text: '#F1EDE4',
           hover: 'rgba(241, 237, 228, 0.12)',
         },

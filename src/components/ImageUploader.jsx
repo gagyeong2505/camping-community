@@ -8,7 +8,7 @@ import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternate
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import CloseIcon from '@mui/icons-material/Close'
-import SceneArt from './SceneArt.jsx'
+import Photo from './Photo.jsx'
 
 export const MAX_IMAGES = 5
 
@@ -19,7 +19,7 @@ const smallButtonSx = {
   '&:hover': { bgcolor: 'background.paper' },
 }
 
-// 사진 미리보기, 순서 변경, 삭제. 이미지는 { src } 또는 SceneArt 설정
+// 사진 미리보기, 순서 변경, 삭제. 이미지는 새로 고른 파일 { src } 또는 기존 사진 { photo, fallback }
 function ImageUploader({ images, onChange }) {
   const inputRef = useRef(null)
   const latest = useRef(images)
@@ -63,7 +63,7 @@ function ImageUploader({ images, onChange }) {
             {image.src ? (
               <Box component="img" src={image.src} alt={`첨부 사진 ${index + 1}`} sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             ) : (
-              <SceneArt {...image} label={`첨부 사진 ${index + 1}`} />
+              <Photo image={image} alt={`첨부 사진 ${index + 1}`} sizes="160px" />
             )}
             {index === 0 && (
               <Typography

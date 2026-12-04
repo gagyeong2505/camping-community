@@ -11,13 +11,16 @@ import EditIcon from '@mui/icons-material/Edit'
 import PostCard from '../components/PostCard.jsx'
 import PostListItem from '../components/PostListItem.jsx'
 import Reveal from '../components/Reveal.jsx'
-import SceneArt from '../components/SceneArt.jsx'
+import Photo from '../components/Photo.jsx'
 import SectionHeader from '../components/SectionHeader.jsx'
 import TagChips from '../components/TagChips.jsx'
 import useCommunity from '../hooks/useCommunity.js'
 import { CAMPING_STYLES, CATEGORIES, POPULAR_TAGS } from '../data/categories.js'
+import { authorUrl, PHOTOS } from '../data/photos.js'
 
 const sectionSpacing = { mt: { xs: 8, md: 12 } }
+
+const heroImage = { photo: PHOTOS.heroCamp, fallback: { scene: 'forest', time: 'night', subject: 'tent', seed: 7 } }
 
 function HomePage() {
   const { posts } = useCommunity()
@@ -30,7 +33,7 @@ function HomePage() {
       {/* 히어로 */}
       <Box component="section" aria-labelledby="hero-title" sx={{ position: 'relative', overflow: 'hidden', minHeight: { xs: 460, md: 560 }, display: 'flex' }}>
         <Box sx={{ position: 'absolute', inset: 0 }}>
-          <SceneArt scene="forest" time="night" subject="tent" seed={7} align="bottom" label="밤 숲속 텐트와 모닥불 일러스트" />
+          <Photo image={heroImage} priority position="center 60%" />
         </Box>
         <Box sx={{ position: 'absolute', inset: 0, background: (theme) => theme.palette.hero.overlay }} />
         <Container maxWidth="lg" sx={{ position: 'relative', display: 'flex', alignItems: 'flex-end', pb: { xs: 6, md: 10 } }}>
@@ -62,6 +65,16 @@ function HomePage() {
             </Stack>
           </Reveal>
         </Container>
+        <Typography
+          variant="caption"
+          sx={{ position: 'absolute', right: { xs: 12, md: 20 }, bottom: 10, color: 'hero.text', opacity: 0.75 }}
+        >
+          Photo by{' '}
+          <Link href={authorUrl(heroImage.photo)} target="_blank" rel="noopener noreferrer" color="inherit" underline="always">
+            {heroImage.photo.author}
+          </Link>
+          {' / Unsplash'}
+        </Typography>
       </Box>
 
       <Container maxWidth="lg">
@@ -82,12 +95,14 @@ function HomePage() {
                     overflow: 'hidden',
                     textDecoration: 'none',
                     border: 0,
-                    '&:hover svg': { transform: 'scale(1.05)' },
+                    '&:hover .style-photo': { transform: 'scale(1.05)' },
                     '&:focus-visible': { outline: 3, outlineColor: 'primary.main', outlineOffset: 3 },
                   }}
                 >
-                  <SceneArt {...style.scene} label="" sx={{ position: 'absolute', inset: 0, transition: 'transform 0.6s' }} />
-                  <Box sx={{ position: 'absolute', inset: 0, background: (theme) => theme.palette.hero.overlay }} />
+                  <Box className="style-photo" sx={{ position: 'absolute', inset: 0, transition: 'transform 0.6s' }}>
+                    <Photo image={style.image} alt="" sizes="(min-width: 600px) 33vw, 100vw" />
+                  </Box>
+                  <Box sx={{ position: 'absolute', inset: 0, background: (theme) => theme.palette.hero.cardOverlay }} />
                   <Box sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, p: 3, color: 'hero.text' }}>
                     <Typography variant="display" component="h3" sx={{ fontSize: '1.75rem' }}>
                       {style.title}

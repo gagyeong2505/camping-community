@@ -1,5 +1,7 @@
-// 목업 게시글. 사진은 SceneArt 일러스트 설정(scene, time, subject, seed)으로 대신한다.
-const art = (scene, time, subject, seed) => ({ scene, time, subject, seed })
+import { PHOTOS } from './photos.js'
+
+// 목업 게시글. 사진은 Unsplash 사진이고, 불러오지 못하면 fallback 일러스트(SceneArt)를 보여 준다.
+const img = (key, scene, time, subject, seed) => ({ photo: PHOTOS[key], fallback: { scene, time, subject, seed } })
 
 export const POSTS = [
   {
@@ -10,7 +12,7 @@ export const POSTS = [
     place: '경기 가평',
     content:
       '평일에 휴가를 내고 혼자 다녀왔어요. 사이트가 숲 안쪽으로 계단식이라 옆 텐트 소리가 거의 안 들려요.\n\n관리동에서 장작을 팔고, 개수대는 온수가 나와요. 겨울이라 화장실 난방이 되는지 걱정했는데 따뜻했어요.\n\n밤에는 기온이 영하 6도까지 내려갔는데, 불멍하다 보니 시간이 금방 가더라고요. 아침 안개가 숲 사이로 깔리는 풍경은 사진보다 실제가 훨씬 좋아요.',
-    images: [art('forest', 'night', 'fire', 3), art('forest', 'dawn', 'tent', 5), art('forest', 'day', 'none', 8)],
+    images: [img('logFire', 'forest', 'night', 'fire', 3), img('mistTent', 'forest', 'dawn', 'tent', 5), img('forestLight', 'forest', 'day', 'none', 8)],
     tags: ['숲', '솔캠', '겨울캠핑'],
     viewCount: 812,
     likeCount: 48,
@@ -24,7 +26,7 @@ export const POSTS = [
     place: '경기 양평',
     content:
       '여섯 살 아이와 함께 다녀왔어요. 사이트마다 간격이 넓어서 아이가 뛰어놀아도 눈치가 덜 보였어요.\n\n계곡은 얕은 곳과 깊은 곳이 나뉘어 있고, 얕은 쪽은 발목 정도라 물놀이하기 좋아요. 다만 비 온 다음 날은 물살이 세니 꼭 확인하세요.',
-    images: [art('valley', 'day', 'tent', 12), art('valley', 'dusk', 'fire', 14)],
+    images: [img('valleyTent', 'valley', 'day', 'tent', 12), img('orangeTent', 'valley', 'dusk', 'fire', 14)],
     tags: ['계곡', '아이와함께', '오토캠핑'],
     viewCount: 540,
     likeCount: 31,
@@ -38,7 +40,7 @@ export const POSTS = [
     place: '강원 강릉',
     content:
       '주차장 바로 앞이 모래사장이라 트렁크를 열면 바다가 보여요. 개수대와 화장실이 가까워서 차박하기 편했어요.\n\n일출은 7시 반쯤이었는데, 5시부터 하늘 색이 바뀌는 걸 보는 재미가 있어요. 바닷바람이 세니 방풍 담요를 꼭 챙기세요.',
-    images: [art('sea', 'dawn', 'van', 21), art('sea', 'day', 'van', 22), art('sea', 'dusk', 'none', 24)],
+    images: [img('seaSunset', 'sea', 'dawn', 'van', 21), img('vanBedSea', 'sea', 'day', 'van', 22), img('vanSunset', 'sea', 'dusk', 'none', 24)],
     tags: ['차박', '바다'],
     viewCount: 1203,
     likeCount: 62,
@@ -52,7 +54,7 @@ export const POSTS = [
     place: '강원 홍천',
     content:
       '반려견 동반 사이트에 낮은 펜스가 둘러져 있어서 목줄을 길게 풀어 줄 수 있었어요.\n\n강변 산책로가 잘 되어 있고, 관리동에서 배변 봉투도 나눠 줘요. 다른 반려견과 마주치는 일이 많으니 사회성 연습이 된 아이라면 더 즐거울 거예요.',
-    images: [art('lake', 'day', 'tent', 31)],
+    images: [img('dogTent', 'lake', 'day', 'tent', 31)],
     tags: ['반려견동반', '호수', '오토캠핑'],
     viewCount: 377,
     likeCount: 22,
@@ -66,7 +68,7 @@ export const POSTS = [
     place: '경남 산청',
     content:
       '허가된 야영장까지 3시간 정도 걸었어요. 배낭 무게를 9kg까지 줄였더니 오르막이 한결 가벼웠어요.\n\n해가 지고 나서 바람이 멎자 은하수가 보였어요. 새벽엔 영하라 침낭 컴포트 온도를 넉넉하게 잡으세요.',
-    images: [art('mountain', 'night', 'tent', 41), art('mountain', 'dawn', 'pack', 43)],
+    images: [img('starTent', 'mountain', 'night', 'tent', 41), img('ridgeTents', 'mountain', 'dawn', 'pack', 43)],
     tags: ['백패킹', '산', '솔캠'],
     viewCount: 930,
     likeCount: 55,
@@ -80,7 +82,7 @@ export const POSTS = [
     place: '경기 포천',
     content:
       '장비가 하나도 없어서 글램핑으로 시작했어요. 침구와 난방이 다 준비되어 있어 몸만 가면 됐어요.\n\n다음엔 꼭 텐트를 쳐 보고 싶어서, 옆 오토캠핑 사이트를 한참 구경했네요.',
-    images: [art('forest', 'dusk', 'tent', 52)],
+    images: [img('glampTent', 'forest', 'dusk', 'tent', 52)],
     tags: ['글램핑', '아이와함께'],
     viewCount: 288,
     likeCount: 14,
@@ -93,7 +95,7 @@ export const POSTS = [
     title: '1kg대 백패킹 텐트 세 개, 직접 피칭해 본 비교',
     content:
       '같은 날 같은 사이트에서 세 텐트를 번갈아 쳐 봤어요.\n\n설치 시간은 폴 하나짜리가 가장 빨랐고, 바람이 셀 때는 폴 두 개짜리가 확실히 덜 흔들렸어요. 전실 넓이는 신발과 배낭을 넣을 수 있는지 기준으로 보세요.',
-    images: [art('mountain', 'day', 'tent', 61), art('mountain', 'day', 'pack', 62)],
+    images: [img('yellowTent', 'mountain', 'day', 'tent', 61), img('backpacker', 'mountain', 'day', 'pack', 62)],
     tags: ['백패킹', '미니멀'],
     viewCount: 760,
     likeCount: 40,
@@ -106,7 +108,7 @@ export const POSTS = [
     title: '겨울 대비, 난로 대신 고른 장비 정리',
     content:
       '솔캠이라 큰 난로는 부담스러워서 침낭, 매트, 핫팩 조합으로 버텨 보기로 했어요.\n\n매트는 R값 4 이상을 두 장 겹쳤고, 침낭은 컴포트 영하 10도짜리를 골랐어요. 결론적으로 바닥 냉기만 막아도 체감이 크게 달라요.',
-    images: [art('forest', 'night', 'fire', 71)],
+    images: [img('snowFire', 'forest', 'night', 'fire', 71)],
     tags: ['겨울캠핑', '솔캠'],
     viewCount: 455,
     likeCount: 27,
@@ -132,7 +134,7 @@ export const POSTS = [
     title: '차박 매트, 두께보다 중요한 건 폭이었어요',
     content:
       '두꺼운 매트를 샀다가 트렁크 폭에 안 맞아 반품했어요. 휠하우스 사이 폭부터 재 보세요.\n\n지금은 폭 60cm 매트 두 장을 나란히 깔고 써요.',
-    images: [art('sea', 'night', 'van', 81)],
+    images: [img('roofTent', 'sea', 'night', 'van', 81)],
     tags: ['차박'],
     viewCount: 302,
     likeCount: 18,
@@ -145,7 +147,7 @@ export const POSTS = [
     title: '무쇠팬 하나로 끝내는 캠핑 아침 메뉴',
     content:
       '베이컨을 먼저 구워 기름을 내고, 그 기름에 감자와 양파를 볶아요. 마지막에 달걀 두 개를 깨 넣고 뚜껑을 덮으면 끝이에요.\n\n설거지가 팬 하나라 아침이 여유로워요.',
-    images: [art('forest', 'dawn', 'pot', 91)],
+    images: [img('baconPan', 'forest', 'dawn', 'pot', 91)],
     tags: ['솔캠'],
     viewCount: 610,
     likeCount: 36,
@@ -158,7 +160,7 @@ export const POSTS = [
     title: '계곡에서 먹는 들기름 막국수, 5분 레시피',
     content:
       '면은 집에서 삶아 찬물에 헹궈 지퍼백에 담아 가요. 계곡물에 담가 두면 시원하게 유지돼요.\n\n들기름 2큰술, 간장 1큰술, 설탕 반 큰술, 김가루와 깨를 넉넉히 넣고 비비면 끝!',
-    images: [art('valley', 'day', 'pot', 101)],
+    images: [img('stoveCook', 'valley', 'day', 'pot', 101)],
     tags: ['계곡'],
     viewCount: 433,
     likeCount: 29,
@@ -171,7 +173,7 @@ export const POSTS = [
     title: '아이들이 좋아한 마시멜로 대신 구운 바나나',
     content:
       '바나나를 껍질째 세로로 갈라 초콜릿 조각을 넣고 호일로 싸서 숯불 가장자리에 10분 두면 돼요.\n\n숟가락으로 떠먹으면 아이들이 정말 좋아해요.',
-    images: [art('lake', 'dusk', 'fire', 111)],
+    images: [img('fireCook', 'lake', 'dusk', 'fire', 111)],
     tags: ['아이와함께'],
     viewCount: 345,
     likeCount: 21,
@@ -257,7 +259,7 @@ export const POSTS = [
     category: 'free',
     title: '오늘 불멍 인증합니다',
     content: '한 주 동안 고생한 나에게 주는 선물. 장작 세 묶음 다 태우고 잘 거예요.',
-    images: [art('forest', 'night', 'fire', 121)],
+    images: [img('tentFire', 'forest', 'night', 'fire', 121)],
     tags: ['숲'],
     viewCount: 230,
     likeCount: 19,
@@ -269,7 +271,7 @@ export const POSTS = [
     category: 'free',
     title: '겨울 바다 차박은 처음인데 생각보다 따뜻했어요',
     content: '걱정했던 것보다 차 안이 따뜻했어요. 창문에 단열 커튼을 달았더니 확실히 달라요.',
-    images: [art('sea', 'night', 'van', 131)],
+    images: [img('milkyWayVan', 'sea', 'night', 'van', 131)],
     tags: ['차박', '바다', '겨울캠핑'],
     viewCount: 201,
     likeCount: 16,

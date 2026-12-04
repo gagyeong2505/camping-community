@@ -9,7 +9,7 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined'
 import AuthorChip from './AuthorChip.jsx'
 import BookmarkButton from './BookmarkButton.jsx'
-import SceneArt from './SceneArt.jsx'
+import Photo from './Photo.jsx'
 import { getCategory } from '../data/categories.js'
 import { excerpt, formatCount } from '../utils/format.js'
 
@@ -43,7 +43,7 @@ function PostCard({ post }) {
     >
       <Box className="post-card-cover" sx={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', bgcolor: 'sand.main' }}>
         {cover ? (
-          <SceneArt {...cover} label={`${post.title} 사진`} sx={{ transition: 'transform 0.6s' }} />
+          <Photo image={cover} sizes="(min-width: 900px) 380px, (min-width: 600px) 50vw, 100vw" sx={{ transition: 'transform 0.6s' }} />
         ) : (
           <Stack sx={{ height: '100%', p: 2.5, justifyContent: 'space-between', color: 'sand.contrastText' }}>
             <CategoryIcon sx={{ fontSize: 32, color: 'primary.main' }} />

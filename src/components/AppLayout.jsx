@@ -8,6 +8,7 @@ import Typography from '@mui/material/Typography'
 import AppHeader from './AppHeader.jsx'
 import WriteFab from './WriteFab.jsx'
 import { CATEGORIES } from '../data/categories.js'
+import { UNSPLASH_URL } from '../data/photos.js'
 
 // 헤더, 본문, 푸터. 홈과 목록에만 떠 있는 글쓰기 버튼을 둔다.
 function AppLayout() {
@@ -44,7 +45,11 @@ function AppLayout() {
             </Stack>
           </Stack>
           <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 4 }}>
-            디자인 초안 · 사진 자리의 풍경은 직접 그린 일러스트예요. 게시글과 회원은 모두 예시 데이터예요.
+            디자인 초안 · 게시글과 회원은 모두 예시 데이터예요. 사진:{' '}
+            <Link href={UNSPLASH_URL} target="_blank" rel="noopener noreferrer" color="inherit" underline="always">
+              Unsplash
+            </Link>
+            {' '}(작가는 각 글의 사진 아래에 적었어요)
           </Typography>
         </Container>
       </Box>
