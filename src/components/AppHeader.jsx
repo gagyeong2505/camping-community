@@ -21,7 +21,6 @@ import LogoutIcon from '@mui/icons-material/Logout'
 import MenuIcon from '@mui/icons-material/Menu'
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined'
 import SearchIcon from '@mui/icons-material/Search'
-import DraftBar from './DraftBar.jsx'
 import SearchDialog from './SearchDialog.jsx'
 import UserAvatar from './UserAvatar.jsx'
 import useAuth from '../hooks/useAuth.js'
@@ -61,7 +60,6 @@ function AppHeader() {
 
   return (
     <>
-      <DraftBar />
       <AppBar
         position="sticky"
         color="inherit"

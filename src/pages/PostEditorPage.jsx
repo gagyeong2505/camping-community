@@ -47,7 +47,7 @@ function Field({ label, htmlFor, children, optional }) {
 function PostEditorPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { getPost, notify } = useCommunity()
+  const { getPost, createPost, updatePost, notify } = useCommunity()
   const { user } = useAuth()
   const original = id ? getPost(id) : null
 
@@ -60,7 +60,8 @@ function PostEditorPage() {
   }))
   const [errors, setErrors] = useState({})
   const [leaveOpen, setLeaveOpen] = useState(false)
-  const dirty = Boolean(form.title || form.content || form.images.length) && !original
+  const [saving, setSaving] = useState(false)
+  const dirty = Boolean(form.title || form.content || form.images.length) && !original && !saving
 
   // 작성 중에 창을 닫거나 새로고침하면 브라우저 확인을 띄운다.
   useEffect(() => {
@@ -85,7 +86,7 @@ function PostEditorPage() {
     set('tags')([...form.tags, tag])
   }
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault()
     const nextErrors = validate(form)
     setErrors(nextErrors)
@@ -93,8 +94,12 @@ function PostEditorPage() {
       document.getElementById(`field-${Object.keys(nextErrors)[0]}`)?.focus()
       return
     }
-    notify(original ? '디자인 초안이라 수정 내용은 저장되지 않아요' : '디자인 초안이라 글은 저장되지 않아요')
-    navigate(original ? `/posts/${original.id}` : '/posts')
+    setSaving(true)
+    const savedId = original ? await updatePost(original.id, form) : await createPost(form)
+    setSaving(false)
+    if (!savedId) return
+    notify(original ? '글을 수정했어요' : '글을 올렸어요')
+    navigate(`/posts/${savedId}`, { replace: !original })
   }
 
   const cancel = () => {
@@ -207,11 +212,11 @@ function PostEditorPage() {
         </Field>
 
         <Stack direction="row" sx={{ gap: 1.5, justifyContent: 'flex-end', pt: 2, borderTop: 1, borderColor: 'divider' }}>
-          <Button onClick={cancel} color="inherit" size="large">
+          <Button onClick={cancel} color="inherit" size="large" disabled={saving}>
             취소
           </Button>
-          <Button type="submit" variant="contained" color="secondary" size="large" sx={{ px: 4 }}>
-            {original ? '수정 완료' : '등록'}
+          <Button type="submit" variant="contained" color="secondary" size="large" disabled={saving} sx={{ px: 4 }}>
+            {saving ? '저장하는 중…' : original ? '수정 완료' : '등록'}
           </Button>
         </Stack>
       </Stack>

@@ -19,7 +19,7 @@ const smallButtonSx = {
   '&:hover': { bgcolor: 'background.paper' },
 }
 
-// 사진 미리보기, 순서 변경, 삭제. 이미지는 새로 고른 파일 { src } 또는 기존 사진 { photo, fallback }
+// 사진 미리보기, 순서 변경, 삭제. 이미지는 새로 고른 파일 { src, file } 또는 기존 사진 { photo | url, fallback }
 function ImageUploader({ images, onChange }) {
   const inputRef = useRef(null)
   const latest = useRef(images)
@@ -39,7 +39,7 @@ function ImageUploader({ images, onChange }) {
     const added = Array.from(files)
       .filter((file) => file.type.startsWith('image/'))
       .slice(0, room)
-      .map((file) => ({ id: `${file.name}-${file.lastModified}-${Math.random()}`, src: URL.createObjectURL(file), name: file.name }))
+      .map((file) => ({ id: `${file.name}-${file.lastModified}-${Math.random()}`, src: URL.createObjectURL(file), name: file.name, file }))
     onChange([...images, ...added])
   }
 

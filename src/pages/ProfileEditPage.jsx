@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
@@ -14,13 +15,12 @@ import UserAvatar from '../components/UserAvatar.jsx'
 import useCommunity from '../hooks/useCommunity.js'
 import useAuth from '../hooks/useAuth.js'
 import { TAG_GROUPS } from '../data/categories.js'
-import { getUserByNickname } from '../data/users.js'
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024
 const MAX_STYLES = 3
 const BIO_LENGTH = 60
 
-function checkNickname(nickname, myId) {
+function checkNickname(nickname, myId, getUserByNickname) {
   const value = nickname.trim()
   if (value.length < 2 || value.length > 20) return { ok: false, text: '닉네임은 2~20자로 정해 주세요.' }
   const owner = getUserByNickname(value)
@@ -29,16 +29,20 @@ function checkNickname(nickname, myId) {
 }
 
 function ProfileEditPage() {
-  const { user } = useAuth()
-  const { notify } = useCommunity()
+  const { user, updateProfile } = useAuth()
+  const { notify, getUserByNickname } = useCommunity()
   const navigate = useNavigate()
   const inputRef = useRef(null)
+  // avatar: 새 사진 미리보기 URL, avatarFile: 새 파일(File) · null(기본 아바타로) · undefined(그대로)
   const [avatar, setAvatar] = useState(null)
+  const [avatarFile, setAvatarFile] = useState(undefined)
+  const [saving, setSaving] = useState(false)
+  const [failure, setFailure] = useState('')
   const [avatarError, setAvatarError] = useState('')
   const [nickname, setNickname] = useState(user.nickname)
   const [bio, setBio] = useState(user.bio)
   const [styles, setStyles] = useState(user.styles)
-  const nicknameCheck = checkNickname(nickname, user.id)
+  const nicknameCheck = checkNickname(nickname, user.id, getUserByNickname)
 
   useEffect(() => () => avatar && URL.revokeObjectURL(avatar), [avatar])
 
@@ -48,6 +52,12 @@ function ProfileEditPage() {
     if (file.size > MAX_AVATAR_BYTES) return setAvatarError('2MB 이하 이미지만 올릴 수 있어요.')
     setAvatarError('')
     setAvatar(URL.createObjectURL(file))
+    setAvatarFile(file)
+  }
+
+  const resetAvatar = () => {
+    setAvatar(null)
+    setAvatarFile(user.avatarUrl ? null : undefined)
   }
 
   const toggleStyle = (tag) => {
@@ -55,10 +65,14 @@ function ProfileEditPage() {
     else if (styles.length < MAX_STYLES) setStyles([...styles, tag])
   }
 
-  const save = (event) => {
+  const save = async (event) => {
     event.preventDefault()
     if (!nicknameCheck.ok) return
-    notify('디자인 초안이라 프로필은 저장되지 않아요')
+    setSaving(true)
+    const error = await updateProfile({ nickname, bio, styles, avatar: avatarFile })
+    setSaving(false)
+    if (error) return setFailure(error)
+    notify('프로필을 저장했어요')
     navigate('/me')
   }
 
@@ -69,13 +83,13 @@ function ProfileEditPage() {
         <Stack sx={{ gap: 4 }}>
           <Stack direction="row" sx={{ gap: 3, alignItems: 'center' }}>
             {/* 정사각형으로 잘린 모습을 원형으로 미리 보여 준다. */}
-            <UserAvatar user={user} src={avatar ?? undefined} size={96} />
+            <UserAvatar user={avatarFile === null ? { ...user, avatarUrl: undefined } : user} src={avatar ?? undefined} size={96} />
             <Stack sx={{ gap: 1, alignItems: 'flex-start' }}>
               <Button variant="outlined" startIcon={<AddPhotoAlternateOutlinedIcon />} onClick={() => inputRef.current?.click()}>
                 사진 바꾸기
               </Button>
-              {avatar && (
-                <Button size="small" color="inherit" onClick={() => setAvatar(null)} sx={{ color: 'text.secondary' }}>
+              {(avatar || (user.avatarUrl && avatarFile !== null)) && (
+                <Button size="small" color="inherit" onClick={resetAvatar} sx={{ color: 'text.secondary' }}>
                   기본 아바타로
                 </Button>
               )}
@@ -135,12 +149,18 @@ function ProfileEditPage() {
             </Stack>
           </Box>
 
+          {failure && (
+            <Alert severity="error" role="alert" sx={{ borderRadius: 3 }}>
+              {failure}
+            </Alert>
+          )}
+
           <Stack direction="row" sx={{ gap: 1.5, justifyContent: 'flex-end' }}>
             <Button onClick={() => navigate('/me')} color="inherit" size="large">
               취소
             </Button>
-            <Button type="submit" variant="contained" size="large" disabled={!nicknameCheck.ok} sx={{ px: 4 }}>
-              저장
+            <Button type="submit" variant="contained" size="large" disabled={!nicknameCheck.ok || saving} sx={{ px: 4 }}>
+              {saving ? '저장하는 중…' : '저장'}
             </Button>
           </Stack>
         </Stack>

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-// 좋아요, 저장, 댓글을 화면 안에서만 바꾸는 로컬 상태
+// Supabase에 저장된 글, 댓글, 좋아요, 저장 목록
 export const CommunityContext = createContext(null)
 
 export default function useCommunity() {

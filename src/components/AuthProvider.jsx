@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import LoginPrompt from './LoginPrompt.jsx'
 import { AuthContext } from '../hooks/useAuth.js'
-import { getUserByNickname } from '../data/users.js'
-import { supabase } from '../utils/supabase.js'
+import { toUser } from '../utils/records.js'
+import { removeImages, supabase, uploadImage } from '../utils/supabase.js'
 
 const NOT_CONFIGURED = '로그인 설정이 아직 없어요. 관리자에게 문의해 주세요.'
 
@@ -14,19 +14,10 @@ function toMessage(error) {
   if (text.includes('already registered')) return '이미 가입한 이메일이에요.'
   if (text.includes('Database error saving new user')) return '이미 쓰고 있는 닉네임이에요.'
   if (text.includes('Email not confirmed')) return '이메일 인증을 마친 뒤 로그인해 주세요.'
+  if (error.code === '23505') return '이미 쓰고 있는 닉네임이에요.'
   if (error.status === 429) return '요청이 많아요. 잠시 후 다시 시도해 주세요.'
   return '문제가 생겼어요. 잠시 후 다시 시도해 주세요.'
 }
-
-// profiles 행을 화면에서 쓰는 회원 모양으로 바꾼다.
-const toUser = (profile) => ({
-  id: profile.id,
-  nickname: profile.nickname,
-  bio: profile.bio ?? '',
-  styles: profile.styles ?? [],
-  avatarUrl: profile.avatar_url ?? undefined,
-  joinedAt: profile.created_at,
-})
 
 function AuthProvider({ children }) {
   // undefined = 세션 확인 중, null = 비회원
@@ -106,12 +97,25 @@ function AuthProvider({ children }) {
         setProfile(null)
         if (supabase) await supabase.auth.signOut()
       },
-      // 목업 회원과 가입한 회원 닉네임을 함께 확인한다.
       isNicknameTaken: async (nickname) => {
-        if (getUserByNickname(nickname)) return true
         if (!supabase) return false
         const { count } = await supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('nickname', nickname)
         return count > 0
+      },
+      // avatar: 새 파일(File), null(기본 아바타로), undefined(그대로). 성공하면 null, 실패하면 오류 문장.
+      updateProfile: async ({ nickname, bio, styles, avatar }) => {
+        try {
+          const changes = { nickname: nickname.trim(), bio, styles }
+          if (avatar instanceof File) changes.avatar_url = await uploadImage('avatars', user.id, avatar)
+          else if (avatar === null) changes.avatar_url = null
+          const { data, error } = await supabase.from('profiles').update(changes).eq('id', user.id).select().single()
+          if (error) throw error
+          if ('avatar_url' in changes && user.avatarUrl) removeImages('avatars', [user.avatarUrl])
+          setProfile(data)
+          return null
+        } catch (error) {
+          return toMessage(error)
+        }
       },
       requireMember,
     }),

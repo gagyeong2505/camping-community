@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -32,11 +32,16 @@ import { formatCount, formatDate } from '../utils/format.js'
 function PostDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { posts, getPost, notify } = useCommunity()
+  const { posts, getPost, viewPost, deletePost, notify } = useCommunity()
   const { user } = useAuth()
   const [menuAnchor, setMenuAnchor] = useState(null)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const post = getPost(id)
+  const postId = post?.id
+
+  useEffect(() => {
+    if (postId) viewPost(postId)
+  }, [postId, viewPost])
 
   if (!post) return <NotFoundPage message="글을 찾을 수 없어요. 삭제되었거나 주소가 잘못되었어요." />
 
@@ -168,13 +173,14 @@ function PostDetailPage() {
       <ConfirmDialog
         open={confirmOpen}
         title="글을 삭제할까요?"
-        message="댓글과 답글도 함께 삭제돼요. 디자인 초안이라 실제로 지워지지는 않아요."
+        message="댓글과 답글도 함께 삭제돼요."
         confirmLabel="삭제"
         danger
-        onConfirm={() => {
+        onConfirm={async () => {
           setConfirmOpen(false)
-          notify('디자인 초안이라 글은 실제로 삭제되지 않아요')
-          navigate('/posts')
+          if (!(await deletePost(post.id))) return
+          notify('글을 삭제했어요')
+          navigate('/posts', { replace: true })
         }}
         onClose={() => setConfirmOpen(false)}
       />
