@@ -45,7 +45,7 @@ function AppLayout() {
             </Stack>
           </Stack>
           <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: 4 }}>
-            디자인 초안 · 게시글과 회원은 모두 예시 데이터예요. 사진:{' '}
+            처음부터 있던 글과 회원 6명은 예시 데이터예요. 사진:{' '}
             <Link href={UNSPLASH_URL} target="_blank" rel="noopener noreferrer" color="inherit" underline="always">
               Unsplash
             </Link>
