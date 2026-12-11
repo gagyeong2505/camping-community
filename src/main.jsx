@@ -9,7 +9,7 @@ import '@fontsource/nanum-myeongjo/korean-700.css'
 import './index.css'
 import App from './App.jsx'
 import CommunityProvider from './components/CommunityProvider.jsx'
-import MockAuthProvider from './components/MockAuthProvider.jsx'
+import AuthProvider from './components/AuthProvider.jsx'
 import theme from './theme.js'
 
 createRoot(document.getElementById('root')).render(
@@ -17,11 +17,11 @@ createRoot(document.getElementById('root')).render(
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <HashRouter>
-        <MockAuthProvider>
+        <AuthProvider>
           <CommunityProvider>
             <App />
           </CommunityProvider>
-        </MockAuthProvider>
+        </AuthProvider>
       </HashRouter>
     </ThemeProvider>
   </StrictMode>,

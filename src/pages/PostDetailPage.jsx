@@ -25,7 +25,7 @@ import PostCard from '../components/PostCard.jsx'
 import TagChips from '../components/TagChips.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
 import useCommunity from '../hooks/useCommunity.js'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 import { getCategory } from '../data/categories.js'
 import { formatCount, formatDate } from '../utils/format.js'
 
@@ -33,7 +33,7 @@ function PostDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { posts, getPost, notify } = useCommunity()
-  const { user } = useMockAuth()
+  const { user } = useAuth()
   const [menuAnchor, setMenuAnchor] = useState(null)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const post = getPost(id)

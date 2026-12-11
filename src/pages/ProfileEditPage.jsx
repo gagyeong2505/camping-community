@@ -12,7 +12,7 @@ import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternate
 import TagChips from '../components/TagChips.jsx'
 import UserAvatar from '../components/UserAvatar.jsx'
 import useCommunity from '../hooks/useCommunity.js'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 import { TAG_GROUPS } from '../data/categories.js'
 import { getUserByNickname } from '../data/users.js'
 
@@ -29,7 +29,7 @@ function checkNickname(nickname, myId) {
 }
 
 function ProfileEditPage() {
-  const { user } = useMockAuth()
+  const { user } = useAuth()
   const { notify } = useCommunity()
   const navigate = useNavigate()
   const inputRef = useRef(null)

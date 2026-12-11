@@ -10,7 +10,7 @@ import CommentForm from './CommentForm.jsx'
 import CommentItem from './CommentItem.jsx'
 import ConfirmDialog from './ConfirmDialog.jsx'
 import useCommunity from '../hooks/useCommunity.js'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 
 const PAGE_SIZE = 20
 const REPLY_PREVIEW = 3
@@ -20,7 +20,7 @@ const byOldest = (a, b) => a.createdAt.localeCompare(b.createdAt)
 // 댓글 수와 정렬 → 입력창 → 댓글 목록. 답글은 1단계까지만 들여쓴다.
 function CommentSection({ postId, postAuthorId }) {
   const { getPostComments, addComment, editComment, deleteComment, notify } = useCommunity()
-  const { isMember, requireMember } = useMockAuth()
+  const { isMember, requireMember } = useAuth()
   const location = useLocation()
   const [order, setOrder] = useState('oldest')
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)

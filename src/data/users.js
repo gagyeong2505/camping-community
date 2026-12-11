@@ -8,9 +8,6 @@ export const USERS = [
   { id: 'u6', nickname: '계곡캠퍼', bio: '여름엔 계곡, 겨울엔 난로', styles: ['계곡', '반려견동반'], joinedAt: '2025-08-15' },
 ]
 
-// "회원 보기"로 전환했을 때 로그인한 것으로 보여 줄 회원
-export const CURRENT_USER_ID = 'u1'
-
 export const getUser = (id) => USERS.find((user) => user.id === id)
 
 export const getUserByNickname = (nickname) => USERS.find((user) => user.nickname === nickname)

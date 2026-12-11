@@ -12,7 +12,7 @@ import AuthorChip from './AuthorChip.jsx'
 import CommentForm from './CommentForm.jsx'
 import LikeButton from './LikeButton.jsx'
 import UserAvatar from './UserAvatar.jsx'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 import { formatRelative } from '../utils/format.js'
 
 // 맨 앞의 @닉네임은 강조해서 보여 준다.
@@ -36,7 +36,7 @@ function CommentText({ content }) {
 
 // 댓글 한 개: 아바타, 닉네임(+작성자 배지), 시간(+수정됨), 내용, 좋아요, 답글, 본인 메뉴
 function CommentItem({ comment, postAuthorId, onReply, onEdit, onDelete, isReply = false }) {
-  const { user } = useMockAuth()
+  const { user } = useAuth()
   const [menuAnchor, setMenuAnchor] = useState(null)
   const [editing, setEditing] = useState(false)
   const mine = user?.id === comment.authorId

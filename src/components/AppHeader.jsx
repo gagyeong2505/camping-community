@@ -24,7 +24,7 @@ import SearchIcon from '@mui/icons-material/Search'
 import DraftBar from './DraftBar.jsx'
 import SearchDialog from './SearchDialog.jsx'
 import UserAvatar from './UserAvatar.jsx'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 import { CATEGORIES } from '../data/categories.js'
 import { profilePath } from '../utils/format.js'
 
@@ -45,7 +45,7 @@ function Logo() {
 }
 
 function AppHeader() {
-  const { user, isMember, signOut } = useMockAuth()
+  const { user, isMember, signOut } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
   const [searchOpen, setSearchOpen] = useState(false)

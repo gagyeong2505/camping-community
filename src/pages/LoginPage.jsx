@@ -6,36 +6,38 @@ import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import AuthCard from '../components/AuthCard.jsx'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-// 디자인 초안: 입력 검사까지만 하고, 실제 로그인 대신 "회원 보기"로 전환할 수 있다.
 function LoginPage() {
-  const { signIn } = useMockAuth()
+  const { signIn } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const from = location.state?.from
   const [values, setValues] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState({})
-  const [submitted, setSubmitted] = useState(false)
+  const [pending, setPending] = useState(false)
+  const [failure, setFailure] = useState('')
 
   const change = (key) => (event) => {
     setValues((current) => ({ ...current, [key]: event.target.value }))
     setErrors((current) => ({ ...current, [key]: undefined }))
+    setFailure('')
   }
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault()
     const next = {}
     if (!EMAIL_PATTERN.test(values.email)) next.email = '이메일 형식을 확인해 주세요.'
     if (values.password.length < 8) next.password = '비밀번호는 8자 이상이에요.'
     setErrors(next)
-    setSubmitted(Object.keys(next).length === 0)
-  }
+    if (Object.keys(next).length > 0) return
 
-  const continueAsMember = () => {
-    signIn()
+    setPending(true)
+    const error = await signIn({ email: values.email.trim(), password: values.password })
+    setPending(false)
+    if (error) return setFailure(error)
     navigate(from ? `${from.pathname}${from.search}` : '/', { replace: true })
   }
 
@@ -73,22 +75,14 @@ function LoginPage() {
           helperText={errors.password}
           fullWidth
         />
-        <Button type="submit" variant="contained" size="large" fullWidth sx={{ mt: 1 }}>
-          로그인
+        <Button type="submit" variant="contained" size="large" fullWidth disabled={pending} sx={{ mt: 1 }}>
+          {pending ? '로그인하는 중…' : '로그인'}
         </Button>
       </Stack>
 
-      {submitted && (
-        <Alert
-          severity="info"
-          sx={{ mt: 3, borderRadius: 3 }}
-          action={
-            <Button color="inherit" size="small" onClick={continueAsMember} sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
-              회원 보기
-            </Button>
-          }
-        >
-          디자인 초안이라 실제 로그인은 없어요. 회원 화면으로 둘러볼까요?
+      {failure && (
+        <Alert severity="error" role="alert" sx={{ mt: 3, borderRadius: 3 }}>
+          {failure}
         </Alert>
       )}
     </AuthCard>

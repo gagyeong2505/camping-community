@@ -3,10 +3,10 @@ import { Link as RouterLink } from 'react-router-dom'
 import Button from '@mui/material/Button'
 import Snackbar from '@mui/material/Snackbar'
 import { CommunityContext } from '../hooks/useCommunity.js'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 import { COMMENTS, INITIAL_LIKED_COMMENT_IDS } from '../data/comments.js'
 import { INITIAL_BOOKMARKS, INITIAL_LIKED_POST_IDS, POSTS } from '../data/posts.js'
-import { CURRENT_USER_ID, getUser } from '../data/users.js'
+import { getUser } from '../data/users.js'
 
 const initialLikedPosts = new Set(INITIAL_LIKED_POST_IDS)
 const initialLikedComments = new Set(INITIAL_LIKED_COMMENT_IDS)
@@ -22,7 +22,7 @@ const toggleInSet = (set, id) => {
 }
 
 function CommunityProvider({ children }) {
-  const { isMember, requireMember } = useMockAuth()
+  const { user, isMember, requireMember } = useAuth()
   const [comments, setComments] = useState(COMMENTS)
   const [likedPosts, setLikedPosts] = useState(initialLikedPosts)
   const [likedComments, setLikedComments] = useState(initialLikedComments)
@@ -45,9 +45,10 @@ function CommunityProvider({ children }) {
   const value = useMemo(() => {
     const getPost = (id) => posts.find((post) => post.id === Number(id))
 
+    // 가입한 회원은 목업 회원 목록에 없으므로 로그인한 회원 정보로 채운다.
     const enrichComment = (comment) => ({
       ...comment,
-      author: getUser(comment.authorId),
+      author: getUser(comment.authorId) ?? (comment.authorId === user?.id ? user : undefined),
       likeCount: adjustCount(comment.likeCount, initialLikedComments.has(comment.id), likedComments.has(comment.id)),
     })
 
@@ -103,7 +104,7 @@ function CommunityProvider({ children }) {
             id: `c${Date.now()}`,
             postId,
             parentId,
-            authorId: CURRENT_USER_ID,
+            authorId: user.id,
             content,
             likeCount: 0,
             createdAt: new Date().toISOString(),
@@ -127,7 +128,7 @@ function CommunityProvider({ children }) {
 
       notify,
     }
-  }, [posts, comments, likedComments, likedPosts, bookmarks, isMember, requireMember, notify])
+  }, [posts, comments, likedComments, likedPosts, bookmarks, user, isMember, requireMember, notify])
 
   return (
     <CommunityContext.Provider value={value}>

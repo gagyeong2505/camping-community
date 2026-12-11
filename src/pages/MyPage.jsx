@@ -14,7 +14,7 @@ import PostGrid from '../components/PostGrid.jsx'
 import ProfileHeader from '../components/ProfileHeader.jsx'
 import UserCommentList from '../components/UserCommentList.jsx'
 import useCommunity from '../hooks/useCommunity.js'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 import { CATEGORIES } from '../data/categories.js'
 import { profilePath } from '../utils/format.js'
 
@@ -51,7 +51,7 @@ function SavedPosts({ posts }) {
 
 // 마이페이지: 공개 프로필과 같은 머리 + 내 글 / 내 댓글 / 저장한 글
 function MyPage() {
-  const { user } = useMockAuth()
+  const { user } = useAuth()
   const { posts, bookmarkedPosts, getUserComments, getUserStats } = useCommunity()
   const [params, setParams] = useSearchParams()
   const tab = TABS.includes(params.get('tab')) ? params.get('tab') : 'posts'

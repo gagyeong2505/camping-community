@@ -10,7 +10,7 @@ import ProfileHeader from '../components/ProfileHeader.jsx'
 import UserCommentList from '../components/UserCommentList.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
 import useCommunity from '../hooks/useCommunity.js'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 import { getUserByNickname } from '../data/users.js'
 
 // 공개 프로필: 이메일, 저장한 글, 좋아요 누른 글은 보여 주지 않는다.
@@ -18,8 +18,8 @@ function ProfilePage() {
   const { nickname } = useParams()
   const [params, setParams] = useSearchParams()
   const { posts, getUserComments, getUserStats } = useCommunity()
-  const { user: me } = useMockAuth()
-  const user = getUserByNickname(nickname)
+  const { user: me } = useAuth()
+  const user = getUserByNickname(nickname) ?? (me?.nickname === nickname ? me : undefined)
   const tab = params.get('tab') === 'comments' ? 'comments' : 'posts'
 
   if (!user) return <NotFoundPage title="찾을 수 없는 캠퍼예요" message="닉네임이 바뀌었거나 없는 회원이에요." />

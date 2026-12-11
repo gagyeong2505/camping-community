@@ -5,13 +5,13 @@ import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import UserAvatar from './UserAvatar.jsx'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 
 const MAX_LENGTH = 1000
 
 // 댓글·답글·수정 입력창. Ctrl+Enter로 등록한다.
 function CommentForm({ initialValue = '', placeholder = '따뜻한 댓글을 남겨 주세요', submitLabel = '등록', onSubmit, onCancel, autoFocus = false, compact = false }) {
-  const { user } = useMockAuth()
+  const { user } = useAuth()
   const [value, setValue] = useState(initialValue)
   const trimmed = value.trim()
   const canSubmit = trimmed.length > 0 && trimmed.length <= MAX_LENGTH && trimmed !== initialValue.trim()

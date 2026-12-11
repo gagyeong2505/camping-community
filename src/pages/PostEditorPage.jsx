@@ -15,7 +15,7 @@ import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import ImageUploader from '../components/ImageUploader.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
 import useCommunity from '../hooks/useCommunity.js'
-import useMockAuth from '../hooks/useMockAuth.js'
+import useAuth from '../hooks/useAuth.js'
 import { ALL_TAGS, CATEGORIES } from '../data/categories.js'
 
 const MAX_TAGS = 5
@@ -48,7 +48,7 @@ function PostEditorPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { getPost, notify } = useCommunity()
-  const { user } = useMockAuth()
+  const { user } = useAuth()
   const original = id ? getPost(id) : null
 
   const [form, setForm] = useState(() => ({
